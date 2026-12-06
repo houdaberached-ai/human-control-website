@@ -1184,7 +1184,7 @@ button, input, select, textarea, optgroup { font-family: var(--font-sans); }
 .hero-home .hero-copy::before { content: ""; position: absolute; inset: -60px -80px -60px -120px; z-index: -1; pointer-events: none;
   background: radial-gradient(closest-side, rgba(10, 20, 40, .78), rgba(10, 20, 40, .35) 70%, transparent); }
 .hero-scene { position: absolute; right: 0; top: 50%; width: max(100%, calc(max(620px, 100svh - var(--hdr)) * 1.8974)); aspect-ratio: 2960 / 1560; z-index: 0; pointer-events: none; translate: 0 -50%; }
-.hero-home .hero-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 22%; z-index: 0; pointer-events: none; background: linear-gradient(180deg, transparent, rgba(10, 20, 40, .6)); }
+.hero-home .hero-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 12%; z-index: 0; pointer-events: none; background: linear-gradient(180deg, transparent, rgba(10, 20, 40, .6)); }
 .hero-scene > * { position: absolute; }
 .hs-head { left: 0; top: 0; width: 43.92%; height: 100%; opacity: .42;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.7) 18%, #000 45%, #000 80%, rgba(0,0,0,.6) 100%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.7) 18%, #000 45%, #000 80%, rgba(0,0,0,.6) 100%);
@@ -1195,21 +1195,24 @@ button, input, select, textarea, optgroup { font-family: var(--font-sans); }
 .hs-hand { -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 99%); mask-image: linear-gradient(180deg, #000 78%, transparent 99%); }
 .hs-dust { inset: 0; width: 100%; height: 100%; }
 .hs-head, .hs-hand { mix-blend-mode: screen; image-rendering: auto; backface-visibility: hidden; }
-.hs-print { left: 81.08%; top: 47.76%; width: 30%; aspect-ratio: 1; transform: translate(-50%, -50%) translate3d(calc(var(--px) * 4px), calc(var(--py) * 4px), 0); }
+.hs-print { left: 82.1%; top: 48.1%; width: 30%; aspect-ratio: 1; transform: translate(-50%, -50%) translate3d(calc(var(--px) * 4px), calc(var(--py) * 4px), 0); }
 .hs-print::before { content: ""; position: absolute; inset: 6%; border-radius: 50%; background: radial-gradient(circle, rgba(60, 188, 182, .22) 0%, rgba(37, 57, 94, .2) 45%, transparent 70%); filter: blur(8px); }
 .hs-print canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hs-tip { left: 66.45%; top: 48.6%; width: 1.8%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%);
+.hs-tip { left: 66.45%; top: 48.95%; width: 1.8%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%);
   background: radial-gradient(circle, rgba(255, 214, 150, .95) 0%, rgba(213, 154, 76, .55) 35%, transparent 70%); animation: hsPulse 2.4s ease-in-out infinite; }
 .hero-scene .chip { z-index: 2; }
-.hero-scene .chip-a { left: 56%; top: 18%; bottom: auto; right: auto; }
-.hero-scene .chip-b { left: auto; right: 2.5%; top: auto; bottom: 8%; }
+.hero-scene .chip-a { left: auto; top: auto; right: 36%; bottom: 59%; }
+.hero-scene .chip-b { right: auto; bottom: auto; left: 82.1%; top: 79.6%; translate: -50% 0; white-space: nowrap; }
+.hs-lines { inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hs-lines path { fill: none; stroke: rgba(127, 224, 216, .55); stroke-width: 2.4; stroke-dasharray: 6 8; vector-effect: non-scaling-stroke; animation: hsDash 1.6s linear infinite; }
+.hs-lines circle { fill: #7fe0d8; }
+@keyframes hsDash { to { stroke-dashoffset: -28; } }
 @keyframes hsDrift { from { translate: 0 0; } to { translate: -10px 6px; } }
 @keyframes hsFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
 @keyframes hsPulse { 0%, 100% { opacity: .55; scale: .8; } 50% { opacity: 1; scale: 1.25; } }
 @media (prefers-reduced-motion: reduce) { .hs-head, .hs-hand, .hs-tip { animation: none; } }
 
 @media (max-width: 1240px) {
-  .hero-scene .chip-a { left: 52%; top: 12%; }
 }
 @media (max-width: 860px), (max-aspect-ratio: 5/4) {
   .hero-home { display: flex; flex-direction: column; min-height: 0; }
@@ -1221,18 +1224,17 @@ button, input, select, textarea, optgroup { font-family: var(--font-sans); }
   .hero-scene { position: relative; right: auto; top: auto; translate: none; width: 167%; margin-left: -67%; margin-top: 8px; }
   .hero-home .hero-fade { display: none; }
   .hs-head { display: none; }
-  .hero-scene .chip-a { left: 48%; top: 4%; }
-  .hero-scene .chip-b { right: 3%; bottom: 4%; }
   .hero-scene .chip { font-size: .6875rem; padding: 9px 11px; }
 }
-@media (max-width: 420px) { .hero-scene .chip-a { display: none; } }
+@media (max-width: 600px) { .hero-scene .chip-a, .hs-lines .la { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hs-lines path { animation: none; } }
 @media (min-width: 600px) and (max-aspect-ratio: 5/4) { .hero-scene { width: 140%; margin-left: -40%; } .hero-home .hero-copy { max-width: 640px; } }
 </style>
 </head>
 <body>
 <div class="announce"><div class="wrap">
   <span class="tagk">now open</span>
-  <span>Business partner program: evaluate HCA free on one action or application. <a href="#contact-organization">Apply</a></span>
+  <span>Partner program: evaluate HCA free on one action or application. <a href="#contact-organization">Apply</a></span>
   <button type="button" aria-label="Dismiss announcement"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
 </div></div>
 <header class="site-header">
@@ -1260,6 +1262,7 @@ button, input, select, textarea, optgroup { font-family: var(--font-sans); }
       <img class="hs-head" src="hero-head-2x.webp" srcset="hero-head-1x.webp 650w, hero-head-2x.webp 1300w" sizes="(max-width: 860px) 1px, 46vw" width="1300" height="1560" alt="" draggable="false" fetchpriority="high">
       <img class="hs-hand" src="hero-hand-2x.webp" srcset="hero-hand-1x.webp 830w, hero-hand-2x.webp 1660w" sizes="(max-width: 860px) 94vw, 58vw" width="1660" height="1560" alt="" draggable="false" fetchpriority="high">
       <canvas class="hs-dust"></canvas>
+      <svg class="hs-lines" viewBox="0 0 2960 1560" preserveAspectRatio="none"><g class="la"><path d="M1895 642 L1952 748"/><circle cx="1895" cy="642" r="6"/></g><g class="lb"><path d="M2430 1196 L2430 1240"/><circle cx="2430" cy="1196" r="6"/></g></svg>
       <span class="hs-tip"></span>
       <div class="hs-print"><canvas data-fingerprint data-scan data-interactive data-rings="26"></canvas></div>
       <div class="chip chip-a"><span class="k">action</span>&nbsp;&nbsp; <b>pay_7841</b><br><span class="k">event</span>&nbsp;&nbsp;&nbsp; <b>approve.click</b></div>
@@ -1318,51 +1321,7 @@ button, input, select, textarea, optgroup { font-family: var(--font-sans); }
   </div>
 </section>
 
-<section class="section" id="try">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="prompt">try it</span>
-      <div>
-        <h2>Approve this payment. Then let an agent try.</h2>
-        <p class="body">A toy version of the classifier runs in your browser. Move your pointer, click Approve and see the assessment. Nothing you do here is sent anywhere. For the real product, open the <a class="link-arrow" href="https://demo.human-control.com/" target="_blank" rel="noopener">live demo ↗</a></p>
-      </div>
-    </div>
-    <div class="demo" data-demo>
-      <div class="demo-app">
-        <div class="demo-bar"><i></i><i></i><i></i><span>finance app / payments / review</span></div>
-        <div class="demo-stage">
-          <canvas aria-hidden="true"></canvas>
-          <div class="case">
-            <div class="case-top"><b>Supplier payment pay_7841</b><span class="pill">prepared by agent</span></div>
-            <dl>
-              <div><dt>beneficiary</dt><dd>Northwind GmbH</dd></div>
-              <div><dt>amount</dt><dd>€12,500.00</dd></div>
-              <div><dt>account</dt><dd>DE89 ···· 3000</dd></div>
-              <div><dt>prepared by</dt><dd>finance agent</dd></div>
-              <div><dt>policy</dt><dd>human approval</dd></div>
-              <div><dt>expires</dt><dd>10 min</dd></div>
-            </dl>
-            <div class="case-actions">
-              <button class="approve-btn" type="button">Approve payment</button>
-              <button class="reject-btn" type="button" tabindex="-1" aria-hidden="true">Reject</button>
-            </div>
-          </div>
-          <p class="demo-hint">Your pointer trail is drawn here. It never leaves this page.</p>
-          <div class="ghost-cursor" aria-hidden="true"><svg viewBox="0 0 16 22" width="16" height="22"><path d="M1 1v16l4.5-4 3 7 2.6-1.1-3-6.9H14z" fill="currentColor" stroke="var(--bg)" stroke-width="1"/></svg><span class="tagx">agent</span></div>
-        </div>
-      </div>
-      <div class="demo-side">
-        <h3>hca · control origin</h3>
-        <div class="verdict-box" aria-live="polite"></div>
-        <button class="btn btn-primary" type="button" data-run-agent>Let an agent approve it</button>
-        <button class="btn btn-ghost" type="button" data-reset>Reset</button>
-        <p class="demo-note">Toy model for illustration. It says nothing about HCA's measured performance.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section tint">
+<section class="section">
   <div class="wrap">
     <div class="section-head">
       <span class="prompt">how it works</span>
@@ -1468,7 +1427,7 @@ button, input, select, textarea, optgroup { font-family: var(--font-sans); }
   <canvas data-fingerprint data-rings="20" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="band-copy">
-      <span class="prompt">business partner program</span>
+      <span class="prompt">partner program</span>
       <h2>Evaluate HCA on one action, free.</h2>
       <p class="body">We're looking for organizations where agents touch consequential actions, and for platforms that own a confirmation step or a workstation agent. Together we measure HCA against your current controls, in shadow mode.</p>
       <div class="cta-row">
@@ -1669,7 +1628,7 @@ button, input, select, textarea, optgroup { font-family: var(--font-sans); }
   <canvas data-fingerprint data-rings="20" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="band-copy">
-      <span class="prompt">business partner program</span>
+      <span class="prompt">partner program</span>
       <h2>Bring your workflow. We'll draw it with you.</h2>
       <div class="cta-row"><a class="btn btn-primary" href="#contact-organization">Become a business partner <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn btn-ghost" href="https://demo.human-control.com/" target="_blank" rel="noopener">Live demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></div>
     </div>
@@ -1835,7 +1794,7 @@ button, input, select, textarea, optgroup { font-family: var(--font-sans); }
   <canvas data-fingerprint data-rings="20" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="band-copy">
-      <span class="prompt">business partner program</span>
+      <span class="prompt">partner program</span>
       <h2>Free during evaluation.</h2>
       <p class="body">Business partners pay nothing while we evaluate HCA together on one action or application, in shadow mode, against your current controls. In return, consented labeled events and candid feedback.</p>
       <div class="cta-row"><a class="btn btn-primary" href="#contact-organization">Become a business partner <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
@@ -1856,7 +1815,7 @@ button, input, select, textarea, optgroup { font-family: var(--font-sans); }
       <details><summary>Why no prices on this page?<span class="pm">+</span></summary><div class="ans"><p>We set the unit and the price with our first integrators, once pilots have measured the value per assertion and the cost to serve it.</p></div></details>
       <details><summary>Why bill by usage, not by seat?<span class="pm">+</span></summary><div class="ans"><p>Value scales with protected actions or monitored workstations, not with the number of people who log in.</p></div></details>
       <details><summary>Can another vendor implement the open format?<span class="pm">+</span></summary><div class="ans"><p>Yes. That's how it becomes a reference. Our difference rests on measured classifier quality, published with its limits.</p></div></details>
-      <details><summary>We have no budget this quarter.<span class="pm">+</span></summary><div class="ans"><p>The business partner program is free during evaluation, with measured results before any commitment.</p></div></details>
+      <details><summary>We have no budget this quarter.<span class="pm">+</span></summary><div class="ans"><p>The partner program is free during evaluation, with measured results before any commitment.</p></div></details>
     </div>
   </div>
 </section>
@@ -2011,7 +1970,7 @@ button, input, select, textarea, optgroup { font-family: var(--font-sans); }
   <canvas data-fingerprint data-rings="20" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="band-copy">
-      <span class="prompt">business partner program</span>
+      <span class="prompt">partner program</span>
       <h2>Evaluate HCA on one action, free.</h2>
       <div class="cta-row"><a class="btn btn-primary" href="#contact-organization">Become a business partner <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn btn-ghost" href="#contact-investor">I'm an investor</a></div>
     </div>
@@ -3089,7 +3048,7 @@ document.addEventListener("click", function (e) { var a = e.target.closest && e.
   hero.addEventListener("pointerleave", function () { hero.style.setProperty("--px", 0); hero.style.setProperty("--py", 0); });
   if (reduce) return;
   var W = 0, H = 0, dpr = 1, parts = [], sparks = [], running = false, last = 0;
-  var TIP = [0.6645, 0.486], PRINT = [0.8108, 0.4776];
+  var TIP = [0.6645, 0.4895], PRINT = [0.821, 0.481];
   var headVisible = true;
   function size() {
     var r = scene.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2);

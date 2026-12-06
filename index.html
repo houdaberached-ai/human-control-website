@@ -1047,13 +1047,15 @@ details[open] summary .pm { background: var(--teal); border-color: var(--teal); 
 .code pre, .chip, .receipt, .feat, .kpi b, .console td, .gf-log, .demo-bar, .g-tr .rc, .g-tr .tn, .g-step .num { font-variant-numeric: tabular-nums; }
 pre, code, kbd, samp { font-family: var(--font-sans); }
 button, input, select, textarea, optgroup { font-family: var(--font-sans); }
+.ico-user { width: 16px; height: 16px; flex: none; }
+.ft-cols .ico-user { width: 14px; height: 14px; vertical-align: -2px; margin-right: 6px; opacity: .85; }
 
 @media (max-width: 1360px) {
   .nav, .header-cta .btn-ghost { display: none; }
   .menu-btn { display: grid; place-items: center; }
   .site-header.open .mobile-nav { display: block; }
 }
-@media (min-width: 1361px) { .nav { gap: 22px; } .header-cta { gap: 8px; } }
+@media (min-width: 1361px) { .nav { gap: 16px; } .header-cta { gap: 8px; } .header-cta .btn { padding-inline: 13px; } }
 /* ---------- White paper ---------- */
 .wp-meta { display: flex; flex-wrap: wrap; gap: 8px; }
 .wp-meta span { font-size: .8125rem; font-weight: 500; color: var(--fg-2); border: 1px solid var(--line-2); border-radius: 99px; padding: 5px 12px; background: color-mix(in srgb, var(--bg) 60%, transparent); }
@@ -1114,10 +1116,11 @@ button, input, select, textarea, optgroup { font-family: var(--font-sans); }
 .wp-page { width: 100%; max-width: 820px; height: auto; background: #fff; border-radius: 4px; box-shadow: 0 1px 3px rgba(10,20,40,.1), 0 18px 40px -22px rgba(10,20,40,.35); }
 .reader:fullscreen { border-radius: 0; display: flex; flex-direction: column; }
 .reader:fullscreen .reader-pages { height: auto; flex: 1; }
-@media (max-width: 640px) {
-  /* phone: pages flow with the page scroll (no scroll trap), controls stay visible, pinch to zoom */
+@media (max-width: 640px), (pointer: coarse) and (max-width: 1100px) {
+  /* phone & tablet: pages flow with the page scroll (no scroll trap), controls stay visible, pinch to zoom */
   .reader { overflow: clip; border-radius: 16px; }
   .reader-title { display: none; }
+  @media (min-width: 641px) { .reader-title { display: inline; } .reader-bar { justify-content: space-between; } .reader-pages { padding: 20px; gap: 18px; } }
   .reader-bar { justify-content: center; padding: 10px; position: sticky; top: 74px; z-index: 5; border-radius: 16px 16px 0 0; }
   .reader-pages { height: auto; overflow: visible; padding: 10px; gap: 10px; }
   .reader:fullscreen .reader-pages { overflow-y: auto; }
@@ -1261,6 +1264,16 @@ button, input, select, textarea, optgroup { font-family: var(--font-sans); }
   .figs, .figs.figs-4 { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* Button colours: Live demo = brand navy, Become a partner = brand ink */
+.btn.btn-demo { background: linear-gradient(180deg, #33507f 0%, #25395e 100%); color: #fff; border-color: #25395e;
+  box-shadow: 0 1px 0 rgba(255,255,255,.14) inset, 0 6px 16px -6px rgba(37, 57, 94, .55); }
+.btn.btn-demo:hover { background: linear-gradient(180deg, #3b5b8f 0%, #2b4270 100%); color: #fff; border-color: #2b4270; transform: translateY(-1px); }
+.btn.btn-partner { background: linear-gradient(180deg, #23262d 0%, #0b0b0d 100%); color: #fff; border-color: #0b0b0d;
+  box-shadow: 0 1px 0 rgba(255,255,255,.10) inset, 0 6px 16px -6px rgba(11, 11, 13, .55); }
+.btn.btn-partner:hover { background: linear-gradient(180deg, #2e323b 0%, #15161a 100%); color: #fff; border-color: #15161a; transform: translateY(-1px); }
+.hero .btn.btn-partner, .band .btn.btn-partner, .site-footer .btn.btn-partner { border-color: rgba(255,255,255,.22); }
+.hero .btn.btn-demo, .band .btn.btn-demo { border-color: rgba(169,188,226,.35); }
+
 /* ---------- Mobile menu: full-height panel under the header ---------- */
 .site-header .mobile-nav .wrap { height: auto; }
 .menu-btn { position: relative; }
@@ -1291,6 +1304,43 @@ button, input, select, textarea, optgroup { font-family: var(--font-sans); }
 }
 @keyframes mnIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .site-header.open .mobile-nav { animation: none; } }
+
+/* ---------- Header v2: no needless outlines, centred navigation ---------- */
+/* announcement: plain label with a live dot instead of an outlined pill */
+.announce .tagk { border: 0; background: none; padding: 0; border-radius: 0; color: var(--gold-l); font-weight: 700; letter-spacing: .1em; display: inline-flex; align-items: center; gap: 8px; }
+.announce .tagk::before { content: none; }
+.announce .tagk { white-space: nowrap; }
+@media (max-width: 760px) { .announce .tagk { display: none; } }
+@keyframes tagPulse { 50% { box-shadow: 0 0 0 6px rgba(213, 154, 76, 0); } }
+@media (prefers-reduced-motion: reduce) { .announce .tagk::before { animation: none; } }
+
+.site-header .wrap { height: 72px; }
+.wordmark { flex: none; }
+.site-header .wordmark { font-size: 1.25rem; }
+
+/* menu button: icon only, no box */
+.menu-btn { border: 0; background: transparent; width: 44px; height: 44px; border-radius: 12px; }
+.menu-btn:hover { background: var(--bg-2); }
+.site-header.open .menu-btn { background: var(--bg-2); border: 0; }
+
+/* Console: same shape as the other buttons, light fill, simple person icon */
+.header-cta .btn-console, .mn-cta a[href^="https://platform"] {
+  background: var(--bg-2); border: 1px solid var(--line-2); box-shadow: none; color: var(--navy); font-weight: 600; gap: 8px;
+}
+.header-cta .btn-console .ico-user, .mn-cta a[href^="https://platform"] .ico-user { width: 16px; height: 16px; color: var(--navy); }
+.header-cta .btn-console:hover, .mn-cta a[href^="https://platform"]:hover { background: #fff; border-color: var(--teal); color: var(--navy); transform: translateY(-1px); }
+.header-cta .btn-console svg:last-child, .mn-cta a[href^="https://platform"] svg:last-child { display: none; }
+
+@media (min-width: 1361px) {
+  .site-header .wrap { display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); gap: 20px; }
+  .site-header .nav { justify-self: center; gap: 22px; }
+  .site-header .nav a { font-size: .9375rem; padding-block: 24px 22px; }
+  .header-cta { justify-self: end; gap: 10px; }
+  .header-cta .btn { padding-inline: 14px; }
+}
+@media (max-width: 1360px) {
+  .header-cta .btn-console { display: none; }
+}
 </style>
 </head>
 <body>
@@ -1302,19 +1352,19 @@ button, input, select, textarea, optgroup { font-family: var(--font-sans); }
 <header class="site-header">
   <div class="wrap">
     <a class="wordmark" href="#home" aria-label="Human Control, home"><span aria-hidden="true">Human</span><span class="gap"></span><svg class="c logo-c" viewBox="2.5 2.5 86 95" aria-hidden="true" stroke-width="9"><path d="M82.94 22.36A43 43 0 1 0 82.94 77.64"/><path d="M68.64 27.79A29 29 0 1 0 68.64 72.21"/><path d="M58.17 37.42A15 15 0 1 0 58.17 62.58"/><circle cx="50" cy="50" r="4.6"/></svg><span aria-hidden="true">ontrol</span></a>
-    <nav class="nav" aria-label="Main"><a href="#how-it-works">How it works</a><a href="#use-cases">Use cases</a><a href="#security">Security</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#white-paper">White paper</a><a href="#contact">Contact</a></nav>
+    <nav class="nav" aria-label="Main"><a href="#how-it-works">Technology</a><a href="#use-cases">Solutions</a><a href="#security">Security</a><a href="#white-paper">White paper</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
     <div class="header-cta">
-      <a class="btn btn-ghost btn-sm" href="https://demo.human-control.com/" target="_blank" rel="noopener">Live demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
-      <a class="btn btn-ghost btn-sm" href="https://platform.human-control.com/" target="_blank" rel="noopener">Console <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
-      <a class="btn btn-primary btn-sm" href="#contact-organization">Become a partner <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a class="btn btn-ghost btn-sm btn-console" href="https://platform.human-control.com/" target="_blank" rel="noopener"><svg class="ico-user" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="5.2" r="2.7"/><path d="M2.8 14c.5-2.9 2.6-4.6 5.2-4.6s4.7 1.7 5.2 4.6"/></svg>Console <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
+      <a class="btn btn-ghost btn-sm btn-demo" href="https://demo.human-control.com/" target="_blank" rel="noopener">Live demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
+      <a class="btn btn-primary btn-sm btn-partner" href="#contact-organization">Become a partner <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><svg class="ico-open" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14"/></svg><svg class="ico-close" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
     </div>
   </div>
   <div class="mobile-nav" id="mobile-nav"><div class="wrap">
-    <a href="#home">Home</a><a href="#how-it-works">How it works</a><a href="#use-cases">Use cases</a><a href="#security">Security</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#white-paper">White paper</a><a href="#contact">Contact</a>
-    <div class="mn-cta"><a class="btn btn-ghost" href="https://demo.human-control.com/" target="_blank" rel="noopener">Live demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
-    <a class="btn btn-ghost" href="https://platform.human-control.com/" target="_blank" rel="noopener">Console <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
-    <a class="btn btn-primary" href="#contact-organization">Become a partner <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    <a href="#home">Home</a><a href="#how-it-works">Technology</a><a href="#use-cases">Solutions</a><a href="#security">Security</a><a href="#white-paper">White paper</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+    <div class="mn-cta"><a class="btn btn-ghost btn-demo" href="https://demo.human-control.com/" target="_blank" rel="noopener">Live demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
+    <a class="btn btn-ghost" href="https://platform.human-control.com/" target="_blank" rel="noopener"><svg class="ico-user" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="5.2" r="2.7"/><path d="M2.8 14c.5-2.9 2.6-4.6 5.2-4.6s4.7 1.7 5.2 4.6"/></svg>Console <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
+    <a class="btn btn-primary btn-partner" href="#contact-organization">Become a partner <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
   </div></div></div>
 </header>
 <main>
@@ -1326,8 +1376,8 @@ button, input, select, textarea, optgroup { font-family: var(--font-sans); }
       <h1 class="rise d1">Know who controlled the action.</h1>
       <p class="lead rise d2">Human Control Assertion (HCA) is a new evidence technology for the agent era. It tells any system whether a person or an AI agent controlled the interaction behind a consequential action, and signs that evidence so others can verify it.</p>
       <div class="cta-row rise d3">
-        <a class="btn btn-primary" href="https://demo.human-control.com/" target="_blank" rel="noopener">Live demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
-        <a class="btn btn-ghost" href="#contact-organization">Become a business partner</a>
+        <a class="btn btn-primary btn-demo" href="https://demo.human-control.com/" target="_blank" rel="noopener">Live demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
+        <a class="btn btn-ghost btn-partner" href="#contact-organization">Become a partner</a>
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
@@ -1486,7 +1536,7 @@ button, input, select, textarea, optgroup { font-family: var(--font-sans); }
       <h2>Evaluate HCA on one action, free.</h2>
       <p class="body">We're looking for organizations where agents touch consequential actions, and for platforms that own a confirmation step or a workstation agent. Together we measure HCA against your current controls, in shadow mode.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#contact-organization">Become a business partner <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="btn btn-primary btn-partner" href="#contact-organization">Become a partner <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         <a class="btn btn-ghost" href="#contact-integrator">I'm an integrator</a>
       </div>
     </div>
@@ -1500,11 +1550,11 @@ button, input, select, textarea, optgroup { font-family: var(--font-sans); }
 </section>
 
 </div>
-<div data-page="how-it-works" data-title="How Human Control Works" hidden>
+<div data-page="how-it-works" data-title="Human Control Technology" hidden>
 <section class="hero page-hero">
   <div class="wrap">
     <div class="hero-copy">
-      <span class="prompt">how it works</span>
+      <span class="prompt">technology</span>
       <h1>Who was really in control?</h1>
       <p class="lead">HCA answers one question for any sensitive action: did a person or an agent control it? It fits next to the tools you already run, and replaces none of them.</p>
     </div>
@@ -1605,17 +1655,17 @@ button, input, select, textarea, optgroup { font-family: var(--font-sans); }
     <div class="band-copy">
       <span class="prompt">see it run</span>
       <h2>Watch HCA assess a live approval.</h2>
-      <div class="cta-row"><a class="btn btn-primary" href="https://demo.human-control.com/" target="_blank" rel="noopener">Live demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a><a class="btn btn-ghost" href="#security">Privacy and integrity</a></div>
+      <div class="cta-row"><a class="btn btn-primary btn-demo" href="https://demo.human-control.com/" target="_blank" rel="noopener">Live demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a><a class="btn btn-ghost" href="#security">Privacy and integrity</a></div>
     </div>
   </div>
 </section>
 
 </div>
-<div data-page="use-cases" data-title="Human Control Use Cases" hidden>
+<div data-page="use-cases" data-title="Human Control Solutions" hidden>
 <section class="hero page-hero">
   <div class="wrap">
     <div class="hero-copy">
-      <span class="prompt">use cases</span>
+      <span class="prompt">solutions</span>
       <h1>Two use cases. Any consequential action.</h1>
       <p class="lead">Prove that a person approved what an agent prepared. And know when an agent takes over an employee's screen.</p>
     </div>
@@ -1661,7 +1711,7 @@ button, input, select, textarea, optgroup { font-family: var(--font-sans); }
         </ul>
       </div>
     </div>
-    <div class="cta-row" style="margin-top:36px"><a class="btn btn-primary" href="#contact-organization">Become a business partner <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn btn-ghost" href="#contact-integrator">I'm an integrator</a></div>
+    <div class="cta-row" style="margin-top:36px"><a class="btn btn-primary btn-partner" href="#contact-organization">Become a partner <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn btn-ghost" href="#contact-integrator">I'm an integrator</a></div>
   </div>
 </section>
 
@@ -1685,7 +1735,7 @@ button, input, select, textarea, optgroup { font-family: var(--font-sans); }
     <div class="band-copy">
       <span class="prompt">partner program</span>
       <h2>Bring your workflow. We'll draw it with you.</h2>
-      <div class="cta-row"><a class="btn btn-primary" href="#contact-organization">Become a business partner <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn btn-ghost" href="https://demo.human-control.com/" target="_blank" rel="noopener">Live demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></div>
+      <div class="cta-row"><a class="btn btn-primary btn-partner" href="#contact-organization">Become a partner <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn btn-ghost btn-demo" href="https://demo.human-control.com/" target="_blank" rel="noopener">Live demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></div>
     </div>
   </div>
 </section>
@@ -1852,7 +1902,7 @@ button, input, select, textarea, optgroup { font-family: var(--font-sans); }
       <span class="prompt">partner program</span>
       <h2>Free during evaluation.</h2>
       <p class="body">Business partners pay nothing while we evaluate HCA together on one action or application, in shadow mode, against your current controls. In return, consented labeled events and candid feedback.</p>
-      <div class="cta-row"><a class="btn btn-primary" href="#contact-organization">Become a business partner <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+      <div class="cta-row"><a class="btn btn-primary btn-partner" href="#contact-organization">Become a partner <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
     </div>
     <div class="facts">
       <div><span>price</span><span>Free during evaluation</span></div>
@@ -1935,7 +1985,7 @@ button, input, select, textarea, optgroup { font-family: var(--font-sans); }
     <div class="band-copy">
       <span class="prompt">still a question?</span>
       <h2>See it, then ask it.</h2>
-      <div class="cta-row"><a class="btn btn-primary" href="https://demo.human-control.com/" target="_blank" rel="noopener">Live demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a><a class="btn btn-ghost" href="#contact">Contact us</a></div>
+      <div class="cta-row"><a class="btn btn-primary btn-demo" href="https://demo.human-control.com/" target="_blank" rel="noopener">Live demo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a><a class="btn btn-ghost" href="#contact">Contact us</a></div>
     </div>
   </div>
 </section>
@@ -2028,7 +2078,7 @@ button, input, select, textarea, optgroup { font-family: var(--font-sans); }
     <div class="band-copy">
       <span class="prompt">partner program</span>
       <h2>Evaluate HCA on one action, free.</h2>
-      <div class="cta-row"><a class="btn btn-primary" href="#contact-organization">Become a business partner <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn btn-ghost" href="#contact-investor">I'm an investor</a></div>
+      <div class="cta-row"><a class="btn btn-primary btn-partner" href="#contact-organization">Become a partner <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="btn btn-ghost" href="#contact-investor">I'm an investor</a></div>
     </div>
   </div>
 </section>
@@ -2466,8 +2516,8 @@ button, input, select, textarea, optgroup { font-family: var(--font-sans); }
     </div>
 
     <nav class="ft-cols" aria-label="Footer">
-      <div><h4>Product</h4><ul><li><a href="#how-it-works">How it works</a></li><li><a href="#use-cases">Use cases</a></li><li><a href="#security">Security</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
-      <div><h4>Resources</h4><ul><li><a href="#white-paper">White paper</a></li><li><a href="#faq">FAQ</a></li><li><a href="https://demo.human-control.com/" target="_blank" rel="noopener">Live demo <svg class="ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></li><li><a href="https://platform.human-control.com/" target="_blank" rel="noopener">Console <svg class="ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></li></ul></div>
+      <div><h4>Product</h4><ul><li><a href="#how-it-works">Technology</a></li><li><a href="#use-cases">Solutions</a></li><li><a href="#security">Security</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+      <div><h4>Resources</h4><ul><li><a href="#white-paper">White paper</a></li><li><a href="#faq">FAQ</a></li><li><a href="https://demo.human-control.com/" target="_blank" rel="noopener">Live demo <svg class="ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></li><li><a href="https://platform.human-control.com/" target="_blank" rel="noopener"><svg class="ico-user" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="5.2" r="2.7"/><path d="M2.8 14c.5-2.9 2.6-4.6 5.2-4.6s4.7 1.7 5.2 4.6"/></svg>Console <svg class="ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg></a></li></ul></div>
       <div><h4>Founders</h4><ul><li><a href="https://www.linkedin.com/in/houda-berached-b22961216/" target="_blank" rel="noopener">Houda Berached <span class="muted">· CEO</span></a></li><li><a href="https://www.linkedin.com/in/wassim-kezai/" target="_blank" rel="noopener">Wassim Kezai <span class="muted">· CPO</span></a></li><li><a href="https://www.linkedin.com/in/ahmed-benmessaoud-173663159/" target="_blank" rel="noopener">Ahmed Benmessaoud <span class="muted">· CTO</span></a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="#contact-organization">Organizations</a></li><li><a href="#contact-integrator">Integrators</a></li><li><a href="#contact-investor">Investors</a></li><li><a href="#contact">Contact</a></li></ul></div>
       <div><h4>Legal</h4><ul><li><a href="#terms">Terms of Use</a></li><li><a href="#privacy">Privacy Policy</a></li><li><a href="#data-privacy">Data Privacy</a></li><li><a href="#bipa">BIPA</a></li><li><a href="#gdpr">GDPR</a></li></ul></div>
@@ -2502,10 +2552,14 @@ button, input, select, textarea, optgroup { font-family: var(--font-sans); }
     var hdr = document.querySelector(".site-header"); if (hdr) hdr.classList.remove("open");
     if (changed) window.dispatchEvent(new Event("resize"));
     if (target) setTimeout(function () { target.scrollIntoView(); }, 0);
-    else if (changed && cur !== null) window.scrollTo(0, 0);
+    else if (cur !== null) setTimeout(function () { document.documentElement.classList.remove("menu-open"); window.scrollTo({ top: 0, behavior: "instant" }); }, 0);
     cur = key;
   }
   window.addEventListener("hashchange", show);
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || a.hasAttribute("data-top")) return;
+    if (a.getAttribute("href") === location.hash) { e.preventDefault(); show(); }
+  });
   show();
 })();
 
